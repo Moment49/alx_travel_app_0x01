@@ -3,6 +3,8 @@ from django.contrib.auth.models import User
 import uuid
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db.models import Q
+from django.conf import settings
+from .models import Booking
 
 # Create your models here.
 
@@ -56,4 +58,20 @@ class Booking(models.Model):
 
     def __str__(self):
         return f"User's{self.user__username} booking is: {self.status}"
+
+class Payment(models.Model):
+    STATUS_CHOICES = [
+        ("Pending", "Pending"),
+        ("Completed", "Completed"),
+        ("Failed", "Failed"),
+    ]
+    booking = models.ForeignKey(Booking, on_delete=models.CASCADE, related_name="payments")
+    amount = models.DecimalField(max_digits=10, decimal_places=2)
+    transaction_id = models.CharField(max_length=100, blank=True, null=True)
+    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default="Pending")
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return f"Payment {self.id} for Booking {self.booking.id} - {self.status}"
 

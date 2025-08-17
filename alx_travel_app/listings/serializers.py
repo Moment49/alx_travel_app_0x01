@@ -20,7 +20,14 @@ class BookingSerializer(serializers.ModelSerializer):
         model = Booking
         fields = "__all__"
 
+
 class ListingSerializer(serializers.ModelSerializer):
     class Meta:
         model = Listing
+        fields = "__all__"
+
+
+class PaymentSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Payment
         fields = "__all__"
